@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;0,900;1,700&display=swap');
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Exo 2", sans-serif;
+}
+
+:root {
+  --bg: #030712;
+  --surface: #0d1117;
+  --surface2: #161b22;
+  --border: #21262d;
+  --blue: #0ea5e9;
+  --blue-glow: rgba(14,165,233,0.35);
+  --blue-dim: rgba(14,165,233,0.12);
+  --cyan: #22d3ee;
+  --purple: #a855f7;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --text: #f0f6fc;
+  --text-muted: #8b949e;
+  --text-dim: #484f58;
+  --radius: 12px;
+  --radius-lg: 18px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Existing classes from the user's HTML */
+.auth-tab.active { background: var(--blue); color: #fff; box-shadow: 0 2px 12px var(--blue-glow); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px var(--blue-glow); }
+.gen-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 3px; transition: width .4s; }
+.gen-fill.low { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+.gen-fill.zero { background: var(--red); }
+
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--blue-dim); color: var(--blue); }
+
+.tool-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.tool-card::before { content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(135deg, var(--blue-dim), transparent); transition: opacity .2s; }
+.tool-card:hover::before { opacity: 1; }
+
+.btn-upgrade:hover { box-shadow: 0 4px 16px var(--blue-glow); transform: translateY(-1px); }
+
+.btn-generate:hover { box-shadow: 0 4px 16px var(--blue-glow); }
+
+.typing-dot { display: inline-block; width: 8px; height: 8px; background: var(--blue); border-radius: 50%; margin: 0 2px; animation: blink 1.2s ease infinite; }
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%,100%{opacity:.2} 50%{opacity:1} }
+
+.plan-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.plan-card.featured { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 40px var(--blue-glow); }
+
+.btn-plan.featured:hover { box-shadow: 0 6px 20px var(--blue-glow); }
+.btn-ppu:hover { background: rgba(245,158,11,.25); }
+
+.history-item:hover { border-color: var(--blue); }
+
+.btn-stripe-pay:hover { background: #4f46e5; }
+.stripe-cancel-btn:hover { color: #6b7280; }
+
+/* Tool color classes */
+.tc-blue { background: var(--blue-dim); }
+.tc-purple { background: rgba(168,85,247,0.12); }
+.tc-green { background: rgba(16,185,129,0.12); }
+.tc-orange { background: rgba(245,158,11,0.12); }
+.tc-red { background: rgba(239,68,68,0.12); }
+.tc-cyan { background: rgba(34,211,238,0.12); }
+.tc-pink { background: rgba(236,72,153,0.12); }
+.tc-teal { background: rgba(20,184,166,0.12); }
+.tc-yellow { background: rgba(250,204,21,0.12); }
+
+@keyframes modalIn { from { opacity: 0; transform: scale(.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(10px); } }
